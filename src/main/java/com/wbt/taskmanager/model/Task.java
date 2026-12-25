@@ -1,5 +1,37 @@
 package com.wbt.taskmanager.model;
 
-public record Task(Long id, String title, String status) {
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
 
+@Entity
+@Table(name = "tasks")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Task {
+    @Id
+    @GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "title", nullable = false)
+    private String title;
+
+    @Column(name = "status", nullable = false)
+    private String status;
+
+    public Task(String title, String status) {
+        this.title = title;
+        this.status = status;
+    }
+
+    public Task(String title) {
+        this.title = title;
+        this.status = "PENDING";
+    }
 }
