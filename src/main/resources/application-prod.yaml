@@ -4,6 +4,17 @@ spring:
   devtools:
     restart:
       enabled: false
+  # Database configuration - PostgreSQL database
+  datasource:
+    url: jdbc:postgresql://localhost:5432/taskmanager
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    database: postgresql
+    hibernate:
+      ddl-auto: validate
+
 logging:
   level:
     com.wbt.taskmanager: warn
