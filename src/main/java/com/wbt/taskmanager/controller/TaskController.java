@@ -30,12 +30,12 @@ public class TaskController {
     }
 
     @PostMapping
-    public Task postMethodName(final @RequestBody Task entity) {
+    public Task createTask(final @RequestBody Task entity) {
         return this.repository.save(entity);
     }
 
     @GetMapping(path = "/{status}")
-    public List<Task> getMethodName(final @PathVariable String status) {
+    public List<Task> getTasksbyStatus(final @PathVariable String status) {
         return this.repository.findByStatus(status);
     }
 
