@@ -1,0 +1,9 @@
+server:
+  port: 8080
+spring:
+  devtools:
+    restart:
+      enabled: false
+logging:
+  level:
+    com.wbt.taskmanager: warn
