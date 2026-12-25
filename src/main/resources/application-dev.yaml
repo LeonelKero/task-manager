@@ -4,6 +4,21 @@ spring:
   devtools:
     restart:
       enabled: true
+  # Database configuration - H2 in-memory database
+  h2:
+    console:
+      enabled: true
+  datasource:
+    url: jdbc:h2:mem:taskdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database: h2
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
 logging:
   level:
     com.wbt.taskmanager: DEBUG
