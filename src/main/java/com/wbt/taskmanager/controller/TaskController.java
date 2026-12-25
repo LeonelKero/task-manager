@@ -10,15 +10,14 @@ import org.springframework.web.bind.annotation.RestController;
 import com.wbt.taskmanager.config.TaskManagerProperties;
 import com.wbt.taskmanager.model.Task;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping(path = "/api/tasks")
+@RequiredArgsConstructor
 public class TaskController {
 
     private final TaskManagerProperties properties;
-
-    public TaskController(final TaskManagerProperties properties) {
-        this.properties = properties;
-    }
 
     @GetMapping
     public List<Task> getAllTasks() {
