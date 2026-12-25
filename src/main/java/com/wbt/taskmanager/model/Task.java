@@ -25,12 +25,12 @@ public class Task {
     @Column(name = "status", nullable = false)
     private String status;
 
-    public Task(String title, String status) {
+    public Task(final String title, final String status) {
         this.title = title;
         this.status = status;
     }
 
-    public Task(String title) {
+    public Task(final String title) {
         this.title = title;
         this.status = "PENDING";
     }

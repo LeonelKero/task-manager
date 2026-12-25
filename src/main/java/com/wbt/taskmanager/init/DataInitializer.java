@@ -21,9 +21,9 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         final var tasks = List.of(
-                new Task(1L, "Set up my development environment", "COMPLETED"),
-                new Task(2L, "Building my first endpoint", "IN_PROGRESS"),
-                new Task(3L, "Integrate Spring Data JPA", this.properties.defaultStatus()));
+                new Task("Set up my development environment", "COMPLETED"),
+                new Task("Building my first endpoint", "IN_PROGRESS"),
+                new Task("Integrate Spring Data JPA", this.properties.defaultStatus()));
 
         // * only if there are no tasks in the database, we will save the default tasks
         if (this.repository.count() == 0)

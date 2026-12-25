@@ -34,7 +34,7 @@ public class TaskController {
         return this.repository.save(entity);
     }
 
-    @GetMapping(path = "/{status}")
+    @GetMapping(path = "/status/{status}")
     public List<Task> getTasksbyStatus(final @PathVariable String status) {
         return this.repository.findByStatus(status);
     }
