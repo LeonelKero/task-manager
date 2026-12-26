@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.wbt.taskmanager.config.TaskManagerProperties;
+import com.wbt.taskmanager.exception.TaskNotFoundException;
 import com.wbt.taskmanager.model.Task;
 import com.wbt.taskmanager.repository.TaskRepository;
 
@@ -37,6 +38,11 @@ public class TaskController {
     @GetMapping(path = "/status/{status}")
     public List<Task> getTasksbyStatus(final @PathVariable String status) {
         return this.repository.findByStatus(status);
+    }
+
+    @GetMapping(path = "/{id}")
+    public String getTaskById(final @PathVariable Long id) {
+        return this.repository.findById(id).orElseThrow(() -> new TaskNotFoundException(id)).toString();
     }
 
     @GetMapping(path = "/info")
