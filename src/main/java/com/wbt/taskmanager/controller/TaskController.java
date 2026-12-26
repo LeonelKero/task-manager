@@ -41,8 +41,8 @@ public class TaskController {
     }
 
     @GetMapping(path = "/{id}")
-    public String getTaskById(final @PathVariable Long id) {
-        return this.repository.findById(id).orElseThrow(() -> new TaskNotFoundException(id)).toString();
+    public Task getTaskById(final @PathVariable Long id) {
+        return this.repository.findById(id).orElseThrow(() -> new TaskNotFoundException(id));
     }
 
     @GetMapping(path = "/info")
