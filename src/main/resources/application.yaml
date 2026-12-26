@@ -8,7 +8,13 @@ spring:
   threads:
     virtual:
       enabled: true
-  
+
+# App information
+info:
+  app:
+    name: ${spring.application.name}
+    version: 1.0.0
+    description: Task Manager Application made with Spring Boot 4.x and Java 21
 
 server:
   port: 9090
