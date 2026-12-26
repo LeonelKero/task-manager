@@ -21,6 +21,7 @@ target/
 .idea
 .vscode
 .github
+.DS_Store
 
 ### NetBeans ###
 /nbproject/private/
