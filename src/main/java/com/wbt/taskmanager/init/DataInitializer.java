@@ -9,14 +9,16 @@ import com.wbt.taskmanager.config.TaskManagerProperties;
 import com.wbt.taskmanager.model.Task;
 import com.wbt.taskmanager.repository.TaskRepository;
 
-import lombok.RequiredArgsConstructor;
-
 @Component
-@RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
 
     private final TaskRepository repository;
     private final TaskManagerProperties properties;
+
+    public DataInitializer(TaskRepository repository, TaskManagerProperties properties) {
+        this.repository = repository;
+        this.properties = properties;
+    }
 
     @Override
     public void run(String... args) throws Exception {

@@ -21,10 +21,9 @@ public class TaskRepositoryTest {
     @Test
     public void findTasksByStatus_returnsMatchingTasks() {
         // Given
-        final var task1 = Task.builder().title("Task 1").status("PENDING").build();
-        final var task2 = Task.builder().title("Task 2").status("COMPLETED").build();
-        final var task3 = Task.builder().title("Task 3").status("PENDING").build();
-
+        final var task1 = new Task("Task 1");
+        final var task2 = new Task("Task 2", "COMPLETED");
+        final var task3 = new Task("Task 3");
         entityManager.persist(task1);
         entityManager.persist(task2);
         entityManager.persist(task3);
@@ -42,8 +41,8 @@ public class TaskRepositoryTest {
     @Test
     public void findByStatus_withNoMatchingTasks_returnsEmptyList() {
         // Given
-        final var task1 = Task.builder().title("Task 1").status("PENDING").build();
-        final var task2 = Task.builder().title("Task 2").status("COMPLETED").build();
+        final var task1 = new Task("Task 1");
+        final var task2 = new Task("Task 2", "COMPLETED");
 
         entityManager.persist(task1);
         entityManager.persist(task2);
@@ -59,7 +58,7 @@ public class TaskRepositoryTest {
     @Test
     public void saveTask_persistsTaskSuccessfully() {
         // Given
-        final var task = Task.builder().title("New Task").status("PENDING").build();
+        final var task = new Task("New Task");
 
         // When
         final var savedTask = this.underTest.save(task);

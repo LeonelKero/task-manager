@@ -25,7 +25,7 @@ class TaskmanagerApplicationTests {
 	@BeforeEach
 	void setup() {
 		taskRepository.deleteAll();
-		taskRepository.save(Task.builder().title("Work on integration test").status("PENDING").build());
+		taskRepository.save(new Task("Work on integration test"));
 	}
 
 	@Test
@@ -44,7 +44,7 @@ class TaskmanagerApplicationTests {
 	@Test
 	void createTask_unauthenticated_returnsUnauthorized() {
 		restTestClient.post().uri("/api/tasks")
-				.body(Task.builder().title("New Task").status("PENDING").build())
+				.body(new Task("New Task"))
 				.exchange()
 				.expectStatus().isUnauthorized();
 	}
@@ -53,7 +53,7 @@ class TaskmanagerApplicationTests {
 	void createTask_withCorrectCredentials_returnTheCreatedTask() {
 		restTestClient.post().uri("/api/tasks")
 				.headers(headers -> headers.setBasicAuth("admin", "admin123"))
-				.body(Task.builder().title("New Task").status("PENDING").build())
+				.body(new Task("New Task"))
 				.exchange()
 				.expectStatus().isOk()
 				.expectBody()

@@ -19,11 +19,15 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 @RequestMapping(path = "/api/tasks")
-@RequiredArgsConstructor
 public class TaskController {
 
     private final TaskManagerProperties properties;
     private final TaskRepository repository;
+
+    public TaskController(final TaskManagerProperties properties, final TaskRepository repository) {
+        this.properties = properties;
+        this.repository = repository;
+    }
 
     @GetMapping
     public List<Task> getAllTasks() {

@@ -41,7 +41,7 @@ public class TaskControllerTest {
     @Test
     public void whenGettingAllTasks_returnsAllTasksAsListWithStatus200() throws Exception {
         // Given
-        final var task = Task.builder().title("Write test").status("PENDING").build();
+        final var task = new Task("Write test");
         // When
         when(this.repository.findAll()).thenReturn(List.of(task));
         // Then
@@ -55,7 +55,7 @@ public class TaskControllerTest {
     @Test
     public void gettingTaskById_withValidId_returnsTaskWithStatus200() throws Exception {
         // Given
-        final var task = Task.builder().title("Write test").status("PENDING").build();
+        final var task = new Task("Write test");
         // When
         when(this.repository.findById(1L)).thenReturn(Optional.of(task));
         // Then
@@ -81,7 +81,7 @@ public class TaskControllerTest {
     @WithMockUser(roles = "ADMIN")
     public void createTask_withAdminRole_returnsCreatedTaskWithStatus201() throws Exception {
         // Given
-        final var task = Task.builder().title("Write test").status("PENDING").build();
+        final var task = new Task("Write test");
         // When
         when(this.repository.save(any(Task.class))).thenReturn(task);
         // Then
@@ -96,7 +96,7 @@ public class TaskControllerTest {
     @Test
     public void createTask_withoutAdminRole_returnsUnauthorized() throws Exception {
         // Given
-        final var task = Task.builder().title("Write test").status("PENDING").build();
+        final var task = new Task("Write test");
         // Then
         this.mockMvc.perform(MockMvcRequestBuilders.post("/api/tasks")
                 .contentType(MediaType.APPLICATION_JSON)
