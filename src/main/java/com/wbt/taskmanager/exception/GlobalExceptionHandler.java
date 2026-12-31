@@ -15,7 +15,7 @@ public class GlobalExceptionHandler {
         final var problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
         problem.setTitle("Task Not Found");
         problem.setProperty("taskId", ex.getTaskId());
-        problem.setType(URI.create("http link here"));
+        problem.setType(URI.create("https://api.taskmanager.com/errors/task-not-found"));
 
         return problem;
     }
