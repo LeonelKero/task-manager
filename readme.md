@@ -2,7 +2,7 @@
 
 A small REST API for keeping track of tasks. This project is a hands-on Spring Boot application: it demonstrates HTTP endpoints, persistence with Spring Data JPA, profile-based configuration, and a few operational features.
 
-> **Project status:** The core task API and development setup are in place. This is an early-stage project, not yet a production-ready task management service.
+> **Project status:** The core task API, development setup, basic security, and automated test coverage are in place. Update/delete operations and production database setup are still under development.
 
 ## What it can do
 
@@ -13,6 +13,8 @@ A small REST API for keeping track of tasks. This project is a hands-on Spring B
 - Persist development data with Spring Data JPA and H2.
 - Expose selected Spring Boot Actuator endpoints.
 - Use Java 21 virtual threads and HTTP response compression.
+- Protect task creation with HTTP Basic authentication and an in-memory `ADMIN` user.
+- Return structured Problem Details responses for missing tasks.
 
 ### API at a glance
 
@@ -30,12 +32,12 @@ Example request:
 
 ```bash
 curl -X POST http://localhost:9090/api/tasks \
-  -u 'user:YOUR_GENERATED_PASSWORD' \
+  -u 'admin:admin123' \
   -H 'Content-Type: application/json' \
   -d '{"title":"Write project documentation","status":"PENDING"}'
 ```
 
-Spring Security's default configuration protects the application. Replace the password placeholder with the generated password printed in the startup logs.
+Read-only task endpoints are public. Creating tasks requires the `ADMIN` role through HTTP Basic authentication. The development configuration currently provides `admin` / `admin123`; replace these credentials before using the application outside local development.
 
 Task status is currently a string; example values include `PENDING`, `IN_PROGRESS`, and `COMPLETED`.
 
@@ -64,6 +66,12 @@ Run tests with:
 ./mvnw test
 ```
 
+The test suite currently includes 12 passing tests across three layers:
+
+- Application context and REST integration tests
+- Controller and Spring Security tests
+- Repository and database tests
+
 ## H2 console
 
 With the app running, open [http://localhost:9090/h2-console](http://localhost:9090/h2-console) and use:
@@ -83,12 +91,12 @@ The database is in memory. Its contents are for local development and are not du
 
 ## Current boundaries and next steps
 
-- Spring Security is on the classpath, but the project does not define custom security rules or application-managed users. Spring Boot's default security applies; check startup logs for the generated development password.
+- The development security configuration uses an in-memory `admin` user with a fixed password. It is suitable for local testing, not production.
 - The API currently supports creating and reading tasks. Update and delete operations are not implemented.
 - `max-tasks` is reported by the info endpoint but is not currently enforced when creating tasks.
 - Validation is included as a dependency, but task fields do not yet have validation constraints.
 - The production profile expects PostgreSQL, but the PostgreSQL JDBC driver is not currently declared in the Maven dependencies. Add it before running with that profile.
-- The included test currently checks that the Spring application context loads; focused API and persistence tests would be a useful next step.
+- Additional coverage can expand update/delete behavior, validation errors, and production configuration.
 
 ## Project layout
 
